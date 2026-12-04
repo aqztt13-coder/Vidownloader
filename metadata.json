@@ -1,0 +1,6 @@
+{
+  "name": "Vidownloader",
+  "description": "تطبيق ويب عربي حديث وسريع لتحميل الفيديوهات والصوتيات من جميع منصات التواصل الاجتماعي بجودة عالية تصل إلى 4K وبدون علامة مائية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

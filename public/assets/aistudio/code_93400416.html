@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidownloader — تحميل الفيديوهات من جميع المنصات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-indigo': '#6366F1',
+        'electric-cyan': '#06B6D4',
+        'surface': '#0A0E17',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#A8ABB7',
+        'surface-card': '#131A2A',
+        'on-surface-card': '#EEF0FE',
+        'surface-elevated': '#181B25',
+        'on-surface-elevated': '#DFE2EF',
+        'outline': '#1F2937',
+        'outline-subtle': '#2C303A',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1000A9',
+        'on-primary-container': '#E1E0FF',
+        'secondary': '#00687A',
+        'on-secondary': '#FFFFFF',
+        'success': '#003824',
+        'on-success': '#4EDEA3',
+        'error': '#BA1A1A',
+        'on-error': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-indigo/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle ambient top glow -->
+    <div class="pointer-events-none absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-electric-indigo/10 via-electric-cyan/5 to-transparent" aria-hidden="true"></div>
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 grid grid-cols-12 items-center gap-gutter-md">
+        <!-- Right side (RTL start): Logo -->
+        <div class="col-span-3 flex items-center gap-gutter-sm">
+          <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded-md">
+            <span class="w-10 h-10 rounded-md bg-gradient-to-l from-electric-indigo to-electric-cyan flex items-center justify-center shadow-lg shadow-electric-indigo/25">
+              <span class="material-symbols-outlined text-title-lg text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Vidownloader</span>
+          </a>
+        </div>
+
+        <!-- Center links -->
+        <nav aria-label="التنقل الرئيسي" class="col-span-6 flex items-center justify-center gap-gutter-xl">
+          <a href="#" class="font-label text-label-lg text-on-surface hover:text-electric-cyan transition-colors duration-state-change" data-design-text-token="label-lg">الرئيسية</a>
+          <a href="#platforms" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">المنصات المدعومة</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">كيفية الاستخدام</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">الأسئلة الشائعة</a>
+        </nav>
+
+        <!-- Left side (RTL end): Theme toggle & History pill -->
+        <div class="col-span-3 flex items-center justify-end gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="theme-toggle" aria-label="تبديل المظهر" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:border-electric-indigo/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">history</span>
+            <span data-design-text-token="label-md">سجل التنزيلات</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 relative z-10">
+      <!-- 2. Hero Section (Main Downloader Card) -->
+      <section class="max-w-7xl mx-auto px-gutter-xl pt-16 pb-12">
+        <div class="grid grid-cols-12 gap-gutter-lg">
+          <div class="col-span-12 lg:col-span-10 lg:col-start-2 flex flex-col items-center text-center gap-gutter-lg">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance max-w-3xl">حمّل الفيديوهات من جميع المنصات بضغطة زر</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-2xl">سريع، مجاني، وبجودة تصل إلى 4K بدون علامة مائية</p>
+
+            <!-- Glowing URL Input Bar -->
+            <div class="w-full max-w-4xl relative mt-2">
+              <div class="absolute -inset-0.5 rounded-xl bg-gradient-to-l from-electric-indigo/40 to-electric-cyan/40 blur-md opacity-75 pointer-events-none" aria-hidden="true"></div>
+              <form id="downloader-form" class="relative flex items-center gap-gutter-sm p-2 rounded-xl bg-surface-card border border-outline shadow-2xl">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted mr-3 shrink-0" aria-hidden="true">link</span>
+                <input id="video-url-input" type="url" dir="rtl" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" placeholder="الصق رابط الفيديو هنا (YouTube, TikTok, Instagram...)" aria-label="رابط الفيديو" class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:ring-0 focus:outline-none py-3 px-2">
+
+                <!-- Inline Paste Button -->
+                <button type="button" id="paste-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface hover:border-outline-subtle font-label text-label-md transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_paste</span>
+                  <span data-design-text-token="label-md">لصق</span>
+                </button>
+
+                <!-- Primary Gradient CTA -->
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-gradient-to-l from-primary to-secondary text-on-primary font-label text-label-lg shadow-lg shadow-electric-indigo/25 hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg">تحميل</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Supported Platforms Row -->
+            <div id="platforms" class="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-on-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">YouTube</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-electric-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">TikTok</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-electric-indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Instagram</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-electric-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Facebook</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">X</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-on-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l4-9"></path><path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Pinterest</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline shadow-sm">
+                <svg class="w-4 h-4 text-on-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.3 0-5.5 2.4-5.5 5.5 0 1.4.4 2.8.4 3.6 0 .8-1.4 1.3-2.1 1.6-.4.2-.6.6-.4 1 .3.6 1.3.9 2.2 1.2.4.1.6.5.5.9-.3.8-.8 1.5-1.5 1.9-.4.3-.3.9.2 1.1 1.3.5 2.7.5 3.6.9.8.4 1.6.9 2.6.9s1.8-.5 2.6-.9c.9-.4 2.3-.4 3.6-.9.5-.2.6-.8.2-1.1-.7-.4-1.2-1.1-1.5-1.9-.1-.4.1-.8.5-.9.9-.3 1.9-.6 2.2-1.2.2-.4 0-.8-.4-1-.7-.3-2.1-.8-2.1-1.6 0-.8.4-2.2.4-3.6C17.5 5.4 15.3 3 12 3z"></path></svg>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Snapchat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Active Video Result Preview Card -->
+      <section aria-label="نتيجة الفيديو الجاهزة للتحميل" class="max-w-7xl mx-auto px-gutter-xl pb-16">
+        <div class="grid grid-cols-12 gap-gutter-lg">
+          <article class="col-span-12 lg:col-span-10 lg:col-start-2 bg-surface-card/90 backdrop-blur-md border border-outline rounded-xl p-gutter-lg shadow-2xl">
+            <div class="grid grid-cols-12 gap-gutter-lg items-start">
+              <!-- Right side (RTL start): High-res Thumbnail -->
+              <div class="col-span-12 md:col-span-5 relative rounded-lg overflow-hidden border border-outline bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmfwulVs6lY8Yp-B6l8ZZp623L_Tww5xSMawFymkx3ti7t5bRewN28JD9xMobg1X59AdjrLYE5LoZCfn2HAKyIcL6Waa7oSV-NaN8M0kJH-PD6ZELBtrwT4_HUPM4u4DdVXfDlYNJvWuUiGYgKulTy4VOVeccDC6yNCMvu_VDBe_CTn0S1xP_K9KTaX2BmskMZ21HW_4ql35AOsfrdwoetkBZ_2mElhoHMp1sJpsXiPNMH2E6tmCy7sBWO3Ro" alt="معاينة الفيديو: مراجعة شاملة لأحدث تقنيات الذكاء الاصطناعي" class="w-full aspect-video object-cover">
+                <!-- Detected platform pill -->
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-outline text-on-surface font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-on-error" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">YouTube</span>
+                </span>
+                <!-- Duration badge -->
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-surface/90 border border-outline text-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                  04:15
+                </span>
+              </div>
+
+              <!-- Left side (RTL end): Details, Segmented Tabs & Quality List -->
+              <div class="col-span-12 md:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-title-lg text-on-surface-card text-balance" data-design-text-token="title-lg">
+                    مراجعة شاملة لأحدث تقنيات الذكاء الاصطناعي وصناعة المحتوى بدقة 4K
+                  </h2>
+                  <p class="font-body text-body-md text-on-surface-muted flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                    <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">verified</span>
+                    <span>قناة التقنية العربية • TechArabic</span>
+                  </p>
+                </div>
+
+                <!-- Segmented Tabs -->
+                <!-- COMPONENT: tabs-horizontal -->
+                <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+                  <div role="tablist" aria-label="صيغة التحميل" class="inline-flex self-start p-1 rounded-md bg-surface-elevated border border-outline gap-1">
+                    <button role="tab" id="tab-video" aria-selected="true" aria-controls="panel-video" tabindex="0" class="px-gutter-md py-2 rounded-sm bg-gradient-to-l from-primary to-secondary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">فيديو (MP4)</span>
+                    </button>
+                    <button role="tab" id="tab-audio" aria-selected="false" aria-controls="panel-audio" tabindex="-1" class="px-gutter-md py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">صوت (MP3)</span>
+                    </button>
+                  </div>
+
+                  <!-- Video Quality Rows -->
+                  <div role="tabpanel" id="panel-video" aria-labelledby="tab-video" tabindex="0" class="flex flex-col gap-gutter-sm">
+                    <!-- Row 1: 4K -->
+                    <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-elevated border border-outline hover:border-electric-indigo/50 transition-colors duration-state-change">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">4K Ultra HD</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">MP4</span>
+                        <!-- COMPONENT: badge-success -->
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-sm">بدون علامة مائية</span>
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">148 MB</span>
+                        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-primary hover:opacity-95 text-on-primary font-label text-label-md transition-opacity duration-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-md">تنزيل</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Row 2: 1080p -->
+                    <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-elevated border border-outline hover:border-electric-indigo/50 transition-colors duration-state-change">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1080p Full HD</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">MP4</span>
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-sm">بدون علامة مائية</span>
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">42 MB</span>
+                        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-primary hover:opacity-95 text-on-primary font-label text-label-md transition-opacity duration-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-md">تنزيل</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Row 3: 720p -->
+                    <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-elevated border border-outline hover:border-electric-indigo/50 transition-colors duration-state-change">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">720p HD</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">MP4</span>
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                          <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-sm">بدون علامة مائية</span>
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">24 MB</span>
+                        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-surface-card border border-outline hover:border-electric-cyan/60 text-on-surface font-label text-label-md transition-colors duration-state-change">
+                          <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-md">تنزيل</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Audio Quality Rows (Hidden by default) -->
+                  <div role="tabpanel" id="panel-audio" aria-labelledby="tab-audio" tabindex="0" hidden class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-elevated border border-outline">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">320 kbps High</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">MP3</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">9.8 MB</span>
+                        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-md">تنزيل</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-elevated border border-outline">
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">192 kbps Standard</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-card border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">MP3</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-md">
+                        <span class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">5.9 MB</span>
+                        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md">
+                          <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-md">تنزيل</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. How It Works Section ("كيفية الاستخدام") -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-xl py-16 border-t border-outline">
+        <div class="text-center mb-12">
+          <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">كيفية الاستخدام</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">ثلاث خطوات بسيطة تفصلك عن حفظ أي فيديو على جهازك</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Step 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 md:col-span-4 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary border border-electric-cyan/40 flex items-center justify-center text-on-primary font-mono text-mono-md font-bold tabular-nums">
+                1
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">انسخ الرابط</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                انسخ رابط الفيديو الذي ترغب بتحميله من تطبيق أو موقع المنصة المفضلة لديك.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 md:col-span-4 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary border border-electric-cyan/40 flex items-center justify-center text-on-primary font-mono text-mono-md font-bold tabular-nums">
+                2
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">الصق الرابط</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                ضع الرابط في خانة البحث بالأعلى أو اضغط على زر اللصق المباشر للمعالجة الفورية.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 md:col-span-4 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary border border-electric-cyan/40 flex items-center justify-center text-on-primary font-mono text-mono-md font-bold tabular-nums">
+                3
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface-card" data-design-text-token="title-lg">اختر الجودة وحمّل</h3>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                حدد الدقة المناسبة من 720p حتى 4K أو صيغة MP3 واضغط تنزيل للحفظ مباشرة.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Features Grid ("لماذا Vidownloader؟") -->
+      <section id="features" class="max-w-7xl mx-auto px-gutter-xl py-16 border-t border-outline">
+        <div class="text-center mb-12">
+          <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">لماذا Vidownloader؟</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">أداء موثوق وتجربة استخدام مصممة لتكون الأسرع والأكثر أماناً</p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Feature 1 -->
+          <article class="col-span-12 sm:col-span-6 lg:col-span-3 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-surface-elevated border border-outline flex items-center justify-center text-electric-cyan mb-2">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">سرعة فائقة</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">خوادم فائقة السرعة تحلل الروابط وتجهز ملفاتك في أجزاء من الثانية.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="col-span-12 sm:col-span-6 lg:col-span-3 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-surface-elevated border border-outline flex items-center justify-center text-electric-indigo mb-2">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">4k</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">جودة 4K</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">دعم كامل لتحميل المقاطع بأعلى دقة أصلية تصل إلى 4K Ultra HD.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="col-span-12 sm:col-span-6 lg:col-span-3 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-surface-elevated border border-outline flex items-center justify-center text-on-success mb-2">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">بدون علامة مائية</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">احفظ فيديوهات TikTok وInstagram صافية تماماً دون أي شعارات مزعجة.</p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="col-span-12 sm:col-span-6 lg:col-span-3 h-full bg-surface-card/90 backdrop-blur-md border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-11 h-11 rounded-md bg-surface-elevated border border-outline flex items-center justify-center text-electric-cyan mb-2">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">آمن ومجاني</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">لا يتطلب تسجيل دخول أو تثبيت برامج، مع خصوصية تامة لروابطك.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="border-t border-outline bg-surface-card/50">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-8 grid grid-cols-12 items-center gap-gutter-md">
+        <div class="col-span-12 md:col-span-4 flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-md bg-gradient-to-l from-electric-indigo to-electric-cyan flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Vidownloader</span>
+        </div>
+
+        <nav aria-label="روابط التذييل" class="col-span-12 md:col-span-4 flex items-center justify-center gap-gutter-lg">
+          <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">سياسة الخصوصية</a>
+          <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">شروط الاستخدام</a>
+          <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">تواصل معنا</a>
+        </nav>
+
+        <div class="col-span-12 md:col-span-4 text-left">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+            © 2026 Vidownloader. جميع الحقوق محفوظة.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabVideo = document.getElementById('tab-video');
+      const tabAudio = document.getElementById('tab-audio');
+      const panelVideo = document.getElementById('panel-video');
+      const panelAudio = document.getElementById('panel-audio');
+
+      function selectTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.setAttribute('tabindex', '0');
+        activeTab.className = 'px-gutter-md py-2 rounded-sm bg-gradient-to-l from-electric-indigo to-electric-cyan text-on-primary font-label text-label-md transition-colors duration-state-change';
+
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.setAttribute('tabindex', '-1');
+        inactiveTab.className = 'px-gutter-md py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+
+        activePanel.removeAttribute('hidden');
+        inactivePanel.setAttribute('hidden', '');
+      }
+
+      tabVideo.addEventListener('click', function () {
+        selectTab(tabVideo, tabAudio, panelVideo, panelAudio);
+      });
+
+      tabAudio.addEventListener('click', function () {
+        selectTab(tabAudio, tabVideo, panelAudio, panelVideo);
+      });
+
+      const pasteBtn = document.getElementById('paste-btn');
+      const urlInput = document.getElementById('video-url-input');
+      pasteBtn.addEventListener('click', async function () {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) urlInput.value = text;
+        } catch (e) {
+          urlInput.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
