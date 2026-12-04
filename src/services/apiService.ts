@@ -10,6 +10,13 @@ export const API_BASE_URL: string = (import.meta.env?.VITE_API_BASE_URL as strin
 
 export const isDemoMode = (): boolean => API_BASE_URL.length === 0;
 
+function getNormalizedApiBase(): string {
+  if (API_BASE_URL === '.') {
+    return '';
+  }
+  return API_BASE_URL.replace(/\/$/, '');
+}
+
 interface DemoTemplate {
   title: string;
   author: string;
@@ -191,7 +198,7 @@ export async function fetchVideoInfo(rawUrl: string): Promise<VideoInfo> {
   }
 
   if (!isDemoMode()) {
-    const response = await fetch(`${API_BASE_URL.replace(/\/$/, '')}/api/info`, {
+    const response = await fetch(`${getNormalizedApiBase()}/api/info`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: validation.normalizedUrl }),
@@ -238,14 +245,21 @@ export async function triggerFormatDownload(
   onProgress: (percent: number) => void
 ): Promise<void> {
   if (!isDemoMode()) {
-    const endpoint = `${API_BASE_URL.replace(/\/$/, '')}/api/download?url=${encodeURIComponent(
+    const endpoint = `${getNormalizedApiBase()}/api/download?url=${encodeURIComponent(
       video.sourceUrl
     )}&format_id=${encodeURIComponent(format.id)}`;
 
     onProgress(15);
     const response = await fetch(endpoint);
     if (!response.ok) {
-      throw new Error('فشل تنزيل الملف من الخادم.');
+      let msg = 'فشل تنزيل الملف من الخادم.';
+      try {
+        const errBody = await response.json();
+        if (errBody?.detail) msg = String(errBody.detail);
+      } catch {
+        // Fallback to default Arabic error
+      }
+      throw new Error(msg);
     }
     onProgress(65);
     const blob = await response.blob();
